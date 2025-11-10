@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>HIS | Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <h1 class="logo">⚓ HVE</h1>
+      <p class="medico-info">Dr/a. {{ nombre_medico }}</p>
+      <nav class="nav-menu">
+        <a href="#" class="active" onclick="showSection('pacientes')">Pacientes</a>
+        <a href="#" onclick="showSection('analiticas')">Analíticas</a>
+      </nav>
+      <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar Sesión</a>
+    </aside>
+
+    <main class="content">
+      <section id="pacientes" class="active-section">
+        <h2>Mis Pacientes</h2>
+        <div class="table-container">
+          <table id="pacientes-table">
+            <thead>
+              <tr><th>ID</th><th>Nombre</th><th>Edad</th><th>Diagnóstico</th><th>Acciones</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="analiticas" class="hidden-section">
+        <h2>Analíticas IA & Big Data</h2>
+        <div class="charts-grid">
+          <div class="chart-box"><h3>Diagnósticos</h3><canvas id="diagnosticos-chart"></canvas></div>
+          <div class="chart-box"><h3>Riesgo reingreso</h3><canvas id="riesgo-chart"></canvas></div>
+          <div class="chart-box"><h3>ECG Resumen</h3><canvas id="ecg-chart"></canvas></div>
+          <div class="chart-box"><h3>Presión / SpO₂</h3><canvas id="presion-chart"></canvas><canvas id="spo2-chart"></canvas></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal futurista -->
+    <div id="detalle-modal" class="modal modal-futurista" aria-hidden="true">
+      <div class="modal-panel">
+        <button class="modal-close" aria-label="Cerrar">&times;</button>
+        <div class="panel-grid">
+          <div class="panel-left">
+            <div class="patient-card">
+              <div class="patient-avatar">
+                <img id="modal-paciente-avatar" src="" alt="avatar">
+              </div>
+              <div class="patient-info">
+                <h2 id="modal-paciente-nombre">Nombre Paciente</h2>
+                <p id="modal-paciente-sub">Edad • Diagnóstico</p>
+              </div>
+            </div>
+
+            <div class="vitals-row">
+              <div class="vital"><div class="vital-label">Pulse</div><div class="vital-value" id="vital-pulse">-- bpm</div><div id="spark-pulse" class="vital-mini"></div></div>
+              <div class="vital"><div class="vital-label">SpO₂</div><div class="vital-value" id="vital-spo2">-- %</div><div id="spark-spo2" class="vital-mini"></div></div>
+              <div class="vital"><div class="vital-label">Temp</div><div class="vital-value" id="vital-temp">-- ºC</div><div id="spark-temp" class="vital-mini"></div></div>
+              <div class="vital"><div class="vital-label">BP</div><div class="vital-value" id="vital-bp">-- / --</div><div id="spark-bp" class="vital-mini"></div></div>
+            </div>
+
+            <div class="ia-panel"><div class="ia-title">Análisis IA</div><div id="ia-text" class="ia-text">Cargando...</div></div>
+
+            <div class="list-card"><h4>Tratamientos</h4><ul id="modal-tratamientos-list"></ul></div>
+          </div>
+
+          <div class="panel-right">
+            <div class="ecg-wrap">
+              <div class="ecg-header"><span class="ecg-title">ECG en tiempo real</span><span id="ecg-status" class="ecg-status online">ONLINE</span></div>
+              <canvas id="modal-ecg-canvas" height="220"></canvas>
+            </div>
+
+            <div class="detail-cards">
+              <div class="detail-card"><h4>Diagnósticos</h4><ul id="modal-diagnosticos-list"></ul></div>
+              <div class="detail-card"><h4>Pruebas</h4><ul id="modal-pruebas-list"></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
